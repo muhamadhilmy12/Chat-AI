@@ -1,0 +1,160 @@
+{
+  "name": "AI Chatbot with Google Gemini and Web Interface",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "mode": "webhook",
+        "options": {}
+      },
+      "id": "85f8e517-5ec6-429d-bd8c-618ab15a54ec",
+      "name": "On Chat Message",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        304
+      ],
+      "webhookId": "cb153769-2756-4123-9c25-5ad9fce75dbc"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Anda adalah asisten AI yang membantu pengguna mempelajari dan menggunakan n8n, platform otomasi workflow. Anda dapat menjawab pertanyaan tentang cara membuat workflow, menghubungkan node, menggunakan AI Agent, dan fitur-fitur n8n lainnya. Berikan jawaban yang jelas, ramah, dan praktis dalam bahasa Indonesia."
+        }
+      },
+      "id": "ce01871c-a391-4a79-8814-ee746f52c8ea",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        480,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "1d6755ec-f899-4016-b846-3a39f6ddc0f4",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        496,
+        528
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "sEgETNYNkM5rIpL5",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "id": "2fa93ced-c11d-4d8c-91fd-ae3f8961931c",
+      "name": "Window Buffer Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Mengambil data produk pelatihan dan harga dari Google Sheets. Gunakan tool ini untuk mencari informasi tentang produk, harga, durasi, atau detail lainnya yang ditanyakan pengguna.",
+        "documentId": {
+          "__rl": true,
+          "value": "1-FSS3AD_iXnuEZqycZJIjjne3wTCPRKVBrqWZWOC0ws",
+          "mode": "list",
+          "cachedResultName": "N8N IMIY",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-FSS3AD_iXnuEZqycZJIjjne3wTCPRKVBrqWZWOC0ws/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1-FSS3AD_iXnuEZqycZJIjjne3wTCPRKVBrqWZWOC0ws/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "ece45543-2677-45ef-8c50-5b1edcc12ba4",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        848,
+        512
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "z446Yga04ILT5zkT",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On Chat Message": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Window Buffer Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f79e1367-1afe-480b-93d9-ce7839fadca6",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "2013b9f039528935e9487ead1d6f94a390113203034f7b4e63866373fcd92158"
+  },
+  "id": "2JKA5ubj9PcLQeCJ",
+  "tags": []
+}
